@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="top">
@@ -39,8 +40,9 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero__rings" aria-hidden="true"><span></span><span></span></div>
+      <div class="leaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="wrap hero__inner">
-        <div class="hero__copy reveal">
+        <div class="hero__copy">
           <p class="eyebrow">Integrated agribusiness · Nigeria</p>
           <h1>Nurturing Farms,<br><span class="hl">Feeding Nations.</span></h1>
           <p class="lead">Fresh poultry and eggs, premium palm oil and high-quality cocoa, farmed with modern, sustainable practices for homes, businesses and buyers across the world.</p>
@@ -50,7 +52,38 @@
           </div>
         </div>
         <div class="hero__art reveal">
-          <div class="hero__badge"><img src="assets/img/logo.svg" alt="Malvee Farms: Nurturing Farms, Feeding Nations" width="345" height="232"></div>
+          <div class="hero__badge">
+            <button class="hen" type="button" aria-label="Malvee hen: tap to make her flap">
+              <svg viewBox="0 0 200 190" aria-hidden="true">
+                <g class="hen__all">
+                  <g class="hen__legs" stroke="#E39A2D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <path d="M100 148 96 181M96 181l-11 3M96 181l1 6M96 181l9 2"/>
+                    <path d="M124 148 126 181M126 181l-11 3M126 181l1 6M126 181l9 2"/>
+                  </g>
+                  <g class="hen__tail">
+                    <path d="M140 100C142 62 160 38 188 34c-4 26-12 54-28 78z" fill="#663333"/>
+                    <path d="M142 104c8-28 26-44 52-42-8 22-20 42-36 56z" fill="#8A3F1E"/>
+                    <path d="M136 92c-2-28 10-48 32-58 0 26-8 50-20 70z" fill="#B4532A"/>
+                  </g>
+                  <path class="hen__wing hen__wing--back" d="M92 96c16-20 54-18 64 2-10 18-44 22-62 12z" fill="#6E2F15"/>
+                  <path d="M66 70C52 92 54 128 78 146c24 16 68 10 82-16 10-20 0-38-20-40-22-2-40-6-48-28z" fill="#C4612C"/>
+                  <path d="M62 98c2 26 18 46 42 52-16-14-24-32-24-54z" fill="#EFC393" opacity=".6"/>
+                  <g class="hen__wing hen__wing--front">
+                    <path d="M90 100c14-20 56-18 66 2-8 22-44 28-64 14z" fill="#8A3F1E"/>
+                    <path d="M108 108c16 4 30 2 42-4M104 116c16 6 32 4 42-2" stroke="#5E2A12" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <g class="hen__head">
+                    <path d="M62 34c-3-12 7-16 10-7 1-11 12-11 12 0 4-9 13-4 9 6z" fill="#D7322A"/>
+                    <circle cx="74" cy="54" r="22" fill="#C4612C"/>
+                    <path d="M54 51 35 58l19 7z" fill="#F5A623"/>
+                    <path d="M56 66c-4 10 2 16 8 10 2-5-1-9-8-10z" fill="#D7322A"/>
+                    <ellipse cx="80" cy="62" rx="7" ry="5" fill="#EFC393" opacity=".35"/>
+                    <g class="hen__eye"><circle cx="68" cy="50" r="4" fill="#1B2116"/><circle cx="69.4" cy="48.6" r="1.3" fill="#fff"/></g>
+                  </g>
+                </g>
+              </svg>
+            </button>
+            <img src="assets/img/logo.svg" alt="Malvee Farms: Nurturing Farms, Feeding Nations" width="345" height="232"></div>
           <ul class="hero__chips">
             <li><span class="dot dot--egg"></span>Poultry &amp; Eggs</li>
             <li><span class="dot dot--palm"></span>Palm Oil</li>
@@ -85,9 +118,9 @@
     <section class="section section--tint">
       <div class="wrap">
         <div class="ps">
-          <div class="ps__col reveal">
+          <div class="ps__col reveal reveal--left">
             <h2 class="tag">The Challenge</h2>
-            <ul class="ticks ticks--x">
+            <ul class="ticks ticks--x" data-stagger>
               <li>Growing demand for protein and food security in Nigeria</li>
               <li>Limited access to high-quality, affordable agricultural products</li>
               <li>Inefficiency in smallholder farming and gaps in the supply chain</li>
@@ -96,10 +129,10 @@
           <div class="ps__arrow" aria-hidden="true">
             <svg viewBox="0 0 48 48"><path d="M8 24h30M28 13l11 11-11 11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <div class="ps__col ps__col--solve reveal">
+          <div class="ps__col ps__col--solve reveal reveal--right">
             <img class="ps__icon" src="assets/img/icon-solution.svg" alt="" width="64" height="82">
             <h2 class="tag">Our Answer</h2>
-            <ul class="ticks">
+            <ul class="ticks" data-stagger>
               <li>Fresh and nutritious poultry and eggs</li>
               <li>Premium palm oil for cooking and industrial use</li>
               <li>High-quality cocoa for local and international markets</li>
@@ -117,8 +150,8 @@
           <h2 class="tag">Our Products</h2>
           <p>Three farms, one standard of quality.</p>
         </div>
-        <div class="cards">
-          <article class="card reveal">
+        <div class="cards" data-stagger>
+          <article class="card">
             <div class="card__media"><img src="assets/img/hen-side.webp" alt="A brown hen beside fresh eggs" width="978" height="652" loading="lazy"></div>
             <div class="card__body">
               <h3>Poultry &amp; Eggs</h3>
@@ -126,7 +159,7 @@
               <ul class="pills"><li>Table eggs</li><li>Poultry meat</li></ul>
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card">
             <div class="card__media"><img src="assets/img/palm-oil.webp" alt="A bottle of red palm oil surrounded by palm fruits" width="626" height="417" loading="lazy"></div>
             <div class="card__body">
               <h3>Palm Oil</h3>
@@ -134,7 +167,7 @@
               <ul class="pills"><li>Cooking</li><li>Industrial</li><li>Export</li></ul>
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card">
             <div class="card__media card__media--cocoa">
               <svg viewBox="0 0 240 160" role="img" aria-label="Illustration of a cocoa pod with leaves and beans">
                 <path d="M70 40c30-30 90-24 104 8-34-2-70 6-104-8z" fill="#28640F"/>
@@ -173,8 +206,8 @@
           <p class="big">We farm for one of the world’s fastest-growing food markets.</p>
           <img class="market__icon" src="assets/img/icon-growth.svg" alt="" width="200" height="173">
         </div>
-        <div class="stats reveal">
-          <div class="stat"><span class="stat__n">220M+</span><span class="stat__l">people in Nigeria, with food demand rising every year</span></div>
+        <div class="stats" data-stagger>
+          <div class="stat"><span class="stat__n" data-count="220" data-suffix="M+">220M+</span><span class="stat__l">people in Nigeria, with food demand rising every year</span></div>
           <div class="stat"><span class="stat__n">Billions</span><span class="stat__l">the worth of the global cocoa export market</span></div>
           <div class="stat"><span class="stat__n">Food + Beauty</span><span class="stat__l">two industries with growing demand for palm oil</span></div>
           <div class="stat"><span class="stat__n">Rising</span><span class="stat__l">protein consumption: poultry and eggs</span></div>
@@ -189,18 +222,18 @@
           <h2 class="tag">Who We Serve</h2>
           <p>From the family table to the factory floor to buyers overseas.</p>
         </div>
-        <div class="model">
-          <article class="model__item reveal">
+        <div class="model" data-stagger>
+          <article class="model__item">
             <span class="model__k">B2C</span>
             <h3>Households</h3>
             <p>Direct sales to consumers: eggs, poultry meat and palm oil.</p>
           </article>
-          <article class="model__item reveal">
+          <article class="model__item">
             <span class="model__k">B2B</span>
             <h3>Businesses</h3>
             <p>Supply to restaurants, hotels, bakeries, and the cosmetics and chocolate industries.</p>
           </article>
-          <article class="model__item reveal">
+          <article class="model__item">
             <span class="model__k">Export</span>
             <h3>International buyers</h3>
             <p>Cocoa and palm oil for buyers in international markets.</p>
@@ -217,7 +250,7 @@
           <h2 class="tag">Why Malvee Farms</h2>
           <p class="big">Trustworthy, fresh, sustainable and community-driven.</p>
         </div>
-        <ul class="why reveal">
+        <ul class="why" data-stagger>
           <li><h3>Integrated multi-farm approach</h3><p>Poultry, palm oil and cocoa under one roof give us diverse income streams and steady supply.</p></li>
           <li><h3>Quality you can afford</h3><p>A focus on quality, sustainability and affordability at every stage.</p></li>
           <li><h3>Strategic location</h3><p>Positioned for efficient distribution to customers and partners.</p></li>

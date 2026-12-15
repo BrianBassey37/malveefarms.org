@@ -14,15 +14,74 @@
     });
   }
 
-  // Reveal on scroll
-  const items = document.querySelectorAll('.reveal');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Staggered groups: each child fades in a beat after the one before
+  document.querySelectorAll('[data-stagger]').forEach((group) => {
+    [...group.children].forEach((child, i) => {
+      child.classList.add('reveal');
+      child.style.setProperty('--d', `${Math.min(i * 0.12, 0.6)}s`);
+    });
+  });
+
+  // Count up numbers (e.g. 220M+) when they come into view
+  const countUp = (el) => {
+    const end = Number(el.dataset.count), suffix = el.dataset.suffix || '';
+    if (still) return;
+    const t0 = performance.now(), dur = 1600;
+    const step = (t) => {
+      const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * e) + suffix;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0' + suffix;
+    requestAnimationFrame(step);
+  };
+
+  // Reveal on scroll (also grows the orange underline under each heading)
+  const items = document.querySelectorAll('.reveal, .tag, [data-count]');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        if (en.target.dataset.count) countUp(en.target);
+        io.unobserve(en.target);
+      });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     items.forEach((el) => io.observe(el));
   } else {
     items.forEach((el) => el.classList.add('is-in'));
+  }
+
+  // Scroll progress bar
+  const bar = document.querySelector('.progress');
+  if (bar) {
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      ticking = false;
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  // The hen: tap to make her flap, hop and lay an egg
+  const hen = document.querySelector('.hen');
+  if (hen) {
+    hen.addEventListener('click', () => {
+      if (still || hen.classList.contains('is-flapping')) return;
+      hen.classList.add('is-flapping');
+      setTimeout(() => hen.classList.remove('is-flapping'), 950);
+      const badge = hen.parentElement;
+      const egg = document.createElement('span');
+      egg.className = 'egg';
+      egg.style.left = `${hen.offsetLeft + hen.offsetWidth * 0.5 - 10}px`;
+      egg.style.top = `${hen.offsetTop + hen.offsetHeight - 18}px`;
+      badge.appendChild(egg);
+      egg.addEventListener('animationend', () => egg.remove());
+    });
   }
 
   // Year
