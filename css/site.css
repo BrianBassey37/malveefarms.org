@@ -67,8 +67,8 @@ a { color: var(--green); }
 .hl { color: var(--gold); }
 .lead { font-size: 1.2rem; max-width: 34rem; color: rgba(255,255,255,.88); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
-.hero__art { position: relative; display: grid; place-items: center; padding-top: 96px; }
-.hero__badge { width: min(400px, 92%); background: #fff; border-radius: 28px; padding: 2rem 2.2rem; box-shadow: 0 24px 50px rgba(0,0,0,.28); animation: float 7s ease-in-out infinite; position: relative; }
+.hero__art { position: relative; display: grid; justify-items: center; }
+.hero__badge { width: min(250px, 58%); justify-self: start; margin: -70px 0 0 -24px; z-index: 1; background: #fff; border-radius: 20px; padding: 1.1rem 1.3rem; box-shadow: 0 24px 50px rgba(0,0,0,.28); animation: float 7s ease-in-out infinite; position: relative; }
 .hero__badge img { width: 100%; height: auto; }
 .hero__chips { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 .hero__chips li { display: flex; align-items: center; gap: .5rem; padding: .45rem .9rem; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font: 500 .95rem var(--head); }
@@ -123,8 +123,8 @@ a { color: var(--green); }
 .card__media img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .card:hover .card__media img, .card:hover .card__media svg { transform: scale(1.07); }
 .card__media svg { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.card__media--cocoa { background: radial-gradient(circle at 50% 60%, #fff6e8, #fff 70%); }
-.card__media--cocoa svg { width: 88%; }
+.card__media--photo { padding: 0; }
+.card__media--photo img { object-fit: cover; }
 .card__body { padding: 1.5rem 1.6rem 1.8rem; border-top: 4px solid var(--cream); flex: 1; }
 .card__body p { color: var(--muted); }
 .pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -223,63 +223,23 @@ main { overflow-x: clip; } /* keeps slide-in elements from widening the page on 
   100% { transform: translate(-10px, 110vh) rotate(380deg); }
 }
 
-/* The hen, perched on the logo card */
-.hen { position: absolute; right: 7%; bottom: calc(100% - 12px); width: 132px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.hen svg { display: block; width: 100%; height: auto; overflow: visible; }
-.hen__all { animation: bob 2.6s ease-in-out infinite; }
-.hen__wing { transform-origin: 96px 100px; animation: flap 6s ease-in-out infinite; }
-.hen__wing--back { animation-name: flap-back; }
-.hen__head { transform-origin: 90px 74px; animation: peck 6s ease-in-out infinite; }
-.hen__eye { transform-origin: 68px 50px; animation: blink 4.2s infinite; }
-.hen__tail { transform-origin: 140px 104px; animation: wag 3.2s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-2px); } }
-@keyframes flap {
-  0%, 66%, 100% { transform: rotate(0); }
-  69%, 75%, 81% { transform: rotate(-42deg); }
-  72%, 78%      { transform: rotate(-6deg); }
-  86%           { transform: rotate(0); }
-}
-@keyframes flap-back {
-  0%, 66%, 100% { transform: rotate(0); }
-  69.5%, 75.5%, 81.5% { transform: rotate(-30deg); }
-  72.5%, 78.5%  { transform: rotate(-2deg); }
-  86%           { transform: rotate(0); }
-}
-@keyframes peck {
-  0%, 22%, 46%, 100% { transform: rotate(0); }
-  27%, 37% { transform: rotate(-24deg) translateY(4px); }
-  32%, 42% { transform: rotate(-4deg); }
-  70%, 80% { transform: rotate(6deg); }
-}
-@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
-@keyframes wag { 50% { transform: rotate(4deg); } }
-/* Tapped: a burst of fast flapping and a little hop */
-.hen.is-flapping .hen__all { animation: hop .9s ease-out; }
-.hen.is-flapping .hen__wing { animation: flap-fast .15s ease-in-out 6 alternate; }
-.hen.is-flapping .hen__head { animation: none; }
-@keyframes flap-fast { from { transform: rotate(-4deg); } to { transform: rotate(-55deg); } }
-@keyframes hop { 30% { transform: translateY(-22px); } 60% { transform: translateY(0); } 75% { transform: translateY(-6px); } }
-.egg { position: absolute; width: 20px; height: 26px; border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%;
-  background: radial-gradient(circle at 35% 30%, #fff, #F6E2C2 60%, #E9C998); box-shadow: 0 3px 6px rgba(0,0,0,.18);
-  pointer-events: none; animation: lay 2.4s cubic-bezier(.3,.7,.4,1) forwards; }
-@keyframes lay {
-  0% { transform: translateY(-40px) scale(.3); opacity: 0; }
-  15% { opacity: 1; }
-  35% { transform: translateY(0) scale(1); }
-  45% { transform: translateY(-8px) rotate(-12deg); }
-  55% { transform: translateY(0) rotate(8deg); }
-  65% { transform: translateY(0) rotate(0); opacity: 1; }
-  100% { transform: translateY(0); opacity: 0; }
-}
+/* Hero photo: slow camera drift, warm light, logo card overlapping */
+.hero__photo { margin: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 28px; overflow: hidden; position: relative;
+  box-shadow: 0 30px 60px rgba(0,0,0,.35); border: 6px solid rgba(255,255,255,.9); }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 55% 45%; animation: drift-cam 20s ease-in-out infinite alternate; }
+.hero__photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: radial-gradient(60% 50% at 80% 10%, rgba(255,214,120,.55), transparent 70%); animation: sun 8s ease-in-out infinite alternate; }
+@keyframes drift-cam { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-2.5%, 1.5%); } }
+@keyframes sun { from { opacity: .35; } to { opacity: 1; } }
+
 .reveal.is-in { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
 
 /* Responsive */
 @media (max-width: 960px) {
   .hero__inner, .split { grid-template-columns: 1fr; }
-  .hen { width: 104px; }
-  .hero__art { padding-top: 76px; }
-  .hero__badge { width: min(300px, 86%); padding: 1.4rem 1.6rem; }
+
+  .hero__badge { width: min(200px, 56%); margin: -50px 0 0 10px; padding: .9rem 1rem; }
   .cards, .model { grid-template-columns: 1fr 1fr; }
   .ps { grid-template-columns: 1fr; } .ps__arrow { transform: rotate(90deg); justify-self: center; }
 }

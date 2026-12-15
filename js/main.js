@@ -67,23 +67,6 @@
     update();
   }
 
-  // The hen: tap to make her flap, hop and lay an egg
-  const hen = document.querySelector('.hen');
-  if (hen) {
-    hen.addEventListener('click', () => {
-      if (still || hen.classList.contains('is-flapping')) return;
-      hen.classList.add('is-flapping');
-      setTimeout(() => hen.classList.remove('is-flapping'), 950);
-      const badge = hen.parentElement;
-      const egg = document.createElement('span');
-      egg.className = 'egg';
-      egg.style.left = `${hen.offsetLeft + hen.offsetWidth * 0.5 - 10}px`;
-      egg.style.top = `${hen.offsetTop + hen.offsetHeight - 18}px`;
-      badge.appendChild(egg);
-      egg.addEventListener('animationend', () => egg.remove());
-    });
-  }
-
   // Year
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
