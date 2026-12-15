@@ -94,3 +94,13 @@
     });
   }
 })();
+
+// Hero hen video: fade it in once it is actually playing; keep the still photo for reduced motion or if autoplay is blocked.
+(() => {
+  const v = document.querySelector('.hero__video');
+  if (!v) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; return; }
+  v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true });
+  const p = v.play();
+  if (p && p.catch) p.catch(() => {});
+})();

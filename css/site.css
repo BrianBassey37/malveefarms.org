@@ -227,6 +227,9 @@ main { overflow-x: clip; } /* keeps slide-in elements from widening the page on 
 .hero__photo { margin: 0; width: 100%; aspect-ratio: 4 / 3; border-radius: 28px; overflow: hidden; position: relative;
   box-shadow: 0 30px 60px rgba(0,0,0,.35); border: 6px solid rgba(255,255,255,.9); }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; transform-origin: 55% 45%; animation: drift-cam 20s ease-in-out infinite alternate; }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.hero__video.is-playing { opacity: 1; }
+.hero__photo:has(.hero__video.is-playing) img { animation: none; }
 .hero__photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
   background: radial-gradient(60% 50% at 80% 10%, rgba(255,214,120,.55), transparent 70%); animation: sun 8s ease-in-out infinite alternate; }
 @keyframes drift-cam { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-2.5%, 1.5%); } }
@@ -250,6 +253,7 @@ main { overflow-x: clip; } /* keeps slide-in elements from widening the page on 
   .cards, .model, .why, .stats { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero__video { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
